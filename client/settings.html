@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Contact Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">📇</div>
+                <div>
+                    <div class="sidebar-title">Contact Manager</div>
+                    <div class="sidebar-subtitle">Manage your contacts</div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contacts.html" class="nav-link">
+                            <i class="fas fa-address-book"></i>
+                            <span>All Contacts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="favorites.html" class="nav-link">
+                            <i class="fas fa-star"></i>
+                            <span>Favorites</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="add-contact.html" class="nav-link">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Add Contact</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="nav-section-title">Settings</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="settings.html" class="nav-link active">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">
+                            <i class="fas fa-info-circle"></i>
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Alert Container -->
+            <div id="alert-container"></div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Customize your Contact Manager experience.</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px;">
+                <!-- Appearance Settings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-palette"></i> Appearance</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-section">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Dark Mode</h4>
+                                    <p>Switch between light and dark themes</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="dark-mode-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Compact View</h4>
+                                    <p>Show more contacts per page</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="compact-view-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Show Avatars</h4>
+                                    <p>Display contact initials as avatars</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="show-avatars-toggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-bell"></i> Notifications</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-section">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Success Alerts</h4>
+                                    <p>Show notification on successful actions</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="success-alerts-toggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Confirm Deletions</h4>
+                                    <p>Ask for confirmation before deleting</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="confirm-delete-toggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Sound Effects</h4>
+                                    <p>Play sounds on actions</p>
+                                </div>
+                                <label class="toggle">
+                                    <input type="checkbox" id="sound-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Settings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-database"></i> Data Management</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-section">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Export Contacts</h4>
+                                    <p>Download all contacts as JSON</p>
+                                </div>
+                                <button class="btn btn-outline btn-sm" onclick="exportContacts()">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Clear Activity Log</h4>
+                                    <p>Remove all activity history</p>
+                                </div>
+                                <button class="btn btn-outline btn-sm" onclick="clearActivity()">
+                                    <i class="fas fa-eraser"></i> Clear
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Clear Favorites</h4>
+                                    <p>Remove all favorite markings</p>
+                                </div>
+                                <button class="btn btn-danger btn-sm" onclick="clearFavorites()">
+                                    <i class="fas fa-star"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Server Settings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-server"></i> Server Connection</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="form-label">API Server URL</label>
+                            <input type="text" id="api-url" class="form-control" value="http://localhost:3000" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Connection Status</label>
+                            <div id="connection-status" style="display: flex; align-items: center; gap: 8px;">
+                                <span class="badge badge-success">● Connected</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" onclick="testConnection()">
+                            <i class="fas fa-sync"></i> Test Connection
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <script>
+        const API_URL = window.location.hostname === 'localhost' ? 'http://localhost:3000' : '';
+
+        function showAlert(message, type = 'success') {
+            const alertContainer = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} animate-fade-in`;
+            alert.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            alertContainer.appendChild(alert);
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            }, 3000);
+        }
+
+        async function exportContacts() {
+            try {
+                const response = await fetch(`${API_URL}/contacts`);
+                if (!response.ok) throw new Error('Failed to fetch contacts');
+                const contacts = await response.json();
+                
+                const dataStr = JSON.stringify(contacts, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `contacts_${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+                
+                URL.revokeObjectURL(url);
+                showAlert('Contacts exported successfully!', 'success');
+            } catch (error) {
+                showAlert('Failed to export contacts', 'error');
+            }
+        }
+
+        function clearActivity() {
+            if (confirm('Are you sure you want to clear all activity history?')) {
+                localStorage.removeItem('activities');
+                showAlert('Activity log cleared!', 'success');
+            }
+        }
+
+        function clearFavorites() {
+            if (confirm('Are you sure you want to remove all favorites?')) {
+                localStorage.removeItem('favorites');
+                showAlert('All favorites cleared!', 'success');
+            }
+        }
+
+        async function testConnection() {
+            const statusEl = document.getElementById('connection-status');
+            statusEl.innerHTML = '<span class="badge badge-warning">● Testing...</span>';
+            
+            try {
+                const response = await fetch(`${API_URL}/contacts`);
+                if (response.ok) {
+                    statusEl.innerHTML = '<span class="badge badge-success">● Connected</span>';
+                    showAlert('Server connection successful!', 'success');
+                } else {
+                    throw new Error('Server error');
+                }
+            } catch (error) {
+                statusEl.innerHTML = '<span class="badge" style="background: rgba(239,68,68,0.1); color: var(--danger);">● Disconnected</span>';
+                showAlert('Server connection failed. Make sure the server is running.', 'error');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+
+        // Test connection on page load
+        testConnection();
+    </script>
+</body>
+</html>

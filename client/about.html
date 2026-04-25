@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Contact Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .about-hero {
+            text-align: center;
+            padding: 60px 40px;
+            background: var(--gradient);
+            border-radius: var(--radius-lg);
+            color: var(--white);
+            margin-bottom: 32px;
+        }
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+        .about-hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--gray-900);
+        }
+        .feature-card p {
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+        .tech-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--gray-100);
+            border-radius: 30px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        .tech-badge i {
+            font-size: 1.25rem;
+        }
+        .tech-badge.html { color: #e34f26; }
+        .tech-badge.css { color: #1572b6; }
+        .tech-badge.js { color: #f7df1e; }
+        .tech-badge.node { color: #339933; }
+        .tech-badge.mysql { color: #4479a1; }
+        .version-info {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">📇</div>
+                <div>
+                    <div class="sidebar-title">Contact Manager</div>
+                    <div class="sidebar-subtitle">Manage your contacts</div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contacts.html" class="nav-link">
+                            <i class="fas fa-address-book"></i>
+                            <span>All Contacts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="favorites.html" class="nav-link">
+                            <i class="fas fa-star"></i>
+                            <span>Favorites</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="add-contact.html" class="nav-link">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Add Contact</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="nav-section-title">Settings</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link active">
+                            <i class="fas fa-info-circle"></i>
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <div class="about-hero">
+                <h1>📇 Contact Manager</h1>
+                <p>A modern, full-featured contact management application built with a three-tier architecture.</p>
+            </div>
+
+            <!-- Features Grid -->
+            <h2 style="font-size: 1.5rem; margin-bottom: 24px; color: var(--gray-900);">✨ Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3>Easy Management</h3>
+                    <p>Create, read, update, and delete contacts with a simple and intuitive interface.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Quick Search</h3>
+                    <p>Find any contact instantly with powerful real-time search functionality.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Favorites</h3>
+                    <p>Mark important contacts as favorites for quick access when you need them.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Responsive Design</h3>
+                    <p>Works perfectly on desktop, tablet, and mobile devices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Export Data</h3>
+                    <p>Download all your contacts as JSON for backup or migration purposes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure</h3>
+                    <p>Built with XSS protection and input validation to keep your data safe.</p>
+                </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-layer-group"></i> Technology Stack</h2>
+                </div>
+                <div class="card-body">
+                    <p style="text-align: center; color: var(--gray-600); margin-bottom: 24px;">
+                        Built with modern web technologies using a three-tier architecture:
+                    </p>
+                    
+                    <h3 style="font-size: 1rem; color: var(--gray-500); margin-bottom: 16px; text-align: center;">
+                        <i class="fas fa-desktop"></i> Presentation Tier
+                    </h3>
+                    <div class="tech-stack">
+                        <div class="tech-badge html">
+                            <i class="fab fa-html5"></i> HTML5
+                        </div>
+                        <div class="tech-badge css">
+                            <i class="fab fa-css3-alt"></i> CSS3
+                        </div>
+                        <div class="tech-badge js">
+                            <i class="fab fa-js"></i> JavaScript
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 1rem; color: var(--gray-500); margin: 32px 0 16px; text-align: center;">
+                        <i class="fas fa-server"></i> Logic Tier
+                    </h3>
+                    <div class="tech-stack">
+                        <div class="tech-badge node">
+                            <i class="fab fa-node-js"></i> Node.js
+                        </div>
+                        <div class="tech-badge" style="color: var(--gray-700);">
+                            <i class="fas fa-rocket"></i> Express.js
+                        </div>
+                        <div class="tech-badge" style="color: var(--gray-700);">
+                            <i class="fas fa-exchange-alt"></i> REST API
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 1rem; color: var(--gray-500); margin: 32px 0 16px; text-align: center;">
+                        <i class="fas fa-database"></i> Data Tier
+                    </h3>
+                    <div class="tech-stack">
+                        <div class="tech-badge mysql">
+                            <i class="fas fa-database"></i> MySQL
+                        </div>
+                        <div class="tech-badge" style="color: var(--gray-700);">
+                            <i class="fas fa-plug"></i> mysql2
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Version Info -->
+            <div class="version-info">
+                <p><strong>Version:</strong> 2.0.0</p>
+                <p><strong>Last Updated:</strong> April 2026</p>
+                <p style="margin-top: 16px;">
+                    Made with ❤️ for learning full-stack development
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <script>
+        function toggleMobileMenu() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

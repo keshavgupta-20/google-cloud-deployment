@@ -1,0 +1,57 @@
+runtime: nodejs20
+
+instance_class: F1
+
+# CRITICAL: This section is required for Cloud SQL connection
+beta_settings:
+  cloud_sql_instances: contact-mangerr:asia-south1:keshavgupta
+
+env_variables:
+  DB_HOST: '/cloudsql/contact-mangerr:asia-south1:keshavgupta'
+  DB_USER: 'keshavgupta'
+  DB_PASSWORD: 'Keshav@123'
+  DB_NAME: 'contact_db'
+  PORT: '8080'
+
+handlers:
+  # Static file handlers FIRST (before API routes)
+  - url: /css
+    static_dir: client/css
+  
+  - url: /js
+    static_dir: client/js
+
+  - url: /(.+\.html)
+    static_files: client/\1
+    upload: client/.*\.html$
+
+  - url: /
+    static_files: client/index.html
+    upload: client/index\.html
+
+  # API routes - handled by Node.js app
+  # Using regex to match /contacts and /contacts/123 but NOT /contacts.html
+  - url: /contacts
+    script: auto
+    secure: always
+
+  - url: /contacts/.*
+    script: auto
+    secure: always
+
+  - url: /health
+    script: auto
+    secure: always
+
+  # Fallback to Node.js app for any other routes
+  - url: /.*
+    script: auto
+    secure: always
+
+automatic_scaling:
+  min_idle_instances: 0
+  max_idle_instances: 1
+  max_instances: 5
+  min_pending_latency: 30ms
+  max_pending_latency: automatic
+  max_concurrent_requests: 50
